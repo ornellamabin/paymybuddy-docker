@@ -1,0 +1,42 @@
+services:
+  paymybuddy-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paymybuddy-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      paymybuddy-db:
+        condition: service_healthy
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://paymybuddy-db:3306/db_paymybuddy
+      - SPRING_DATASOURCE_USERNAME=user
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    restart: unless-stopped  # Optional: Auto-restart if backend crashes
+
+  paymybuddy-db:
+    image: mysql:8.0.33
+    platform: linux/amd64
+    container_name: paymybuddy-db
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "--password=rootpassword"]  # Use root for healthcheck
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    environment:
+      - MYSQL_DATABASE=db_paymybuddy
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+      - MYSQL_ROOT_PASSWORD=rootpassword
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./initdb:/docker-entrypoint-initdb.d
+    restart: unless-stopped  # Helps if MySQL takes time to initialize
+    command: --default-authentication-plugin=mysql_native_password  # Ensures compatibility
+
+volumes:
+  db-data:

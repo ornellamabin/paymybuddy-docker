@@ -1,0 +1,10 @@
+/app/src/test/java/com/paymybuddy/paymybuddy/service/UserServiceIT.java
+/app/src/test/java/com/paymybuddy/paymybuddy/repository/UserRepositoryIT.java
+/app/src/test/java/com/paymybuddy/paymybuddy/repository/BankAccountRepositoryIT.java
+/app/src/test/java/com/paymybuddy/paymybuddy/service/TransactionServiceTest.java
+/app/src/test/java/com/paymybuddy/paymybuddy/service/BankAccountServiceTest.java
+/app/src/test/java/com/paymybuddy/paymybuddy/PayMyBuddyApplicationTests.java
+/app/src/test/java/com/paymybuddy/paymybuddy/repository/ConnectionRepositoryIT.java
+/app/src/test/java/com/paymybuddy/paymybuddy/service/UserServiceTest.java
+/app/src/test/java/com/paymybuddy/paymybuddy/repository/TransactionRepositoryIT.java
+/app/src/test/java/com/paymybuddy/paymybuddy/service/ConnectionServiceTest.java
